@@ -1,0 +1,106 @@
+================================================================================
+                    JINGLEBANG DESKTOP - NOTE DI RILASCIO v2.1.4
+================================================================================
+Data di rilascio: 5 Dicembre 2026
+Versione: 2.1.4
+
+1. FIX RINOMINA IMMEDIATA DEGLI SLOT AL PRIMO CLICK DESTRO
+
+2. BARRA AVANZAMENTO E CONFERMA "DOWNLOAD TERMINATO" NEL BROWSER INTEGRATO
+   - Al completamento viene mostrata chiaramente la conferma verde
+     "✅ DOWNLOAD TERMINATO" sia nella barra del browser sia direttamente nella
+     pagina web di aggiornamento, con i pulsanti rapidi "📂 Mostra in Download"
+     e "📦 Apri File".
+
+
+================================================================================
+                    JINGLEBANG DESKTOP - NOTE DI RILASCIO v2.1.3
+================================================================================
+Data di rilascio: 3 Dicembre 2026
+Versione: 2.1.3
+
+--------------------------------------------------------------------------------
+1. NOVITÀ E MIGLIORAMENTI DELLA VERSIONE 2.1.3
+--------------------------------------------------------------------------------
+
+1. CHIUSURA AUTOMATICA DEL BROWSER INTEGRATO ALL'USCITA:
+   - Quando chiudi JingleBang eventuali finestre del browser integrato rimaste aperte vengono 
+     chiuse automaticamente insieme all'app.
+
+2. RIORDINO PLAYER TRAMITE TRASCINAMENTO (DRAG & DROP) E GRUPPI LINKATI:
+   - Riordino reso molto più rapido e intuitivo tramite trascinamento diretto:
+     * In modalità "Ordine", puoi trascinare l'intera card del player con
+       indicatore luminoso di inserimento (prima/dopo).
+     * Anche fuori dalla modalità Ordine (quando non sei in ON AIR), puoi
+       trascinare direttamente dal numero del player (01, 02, ecc.).
+   - Gestione intelligente dei player linkati: se 2 o più lettori sono collegati
+     in sequenza (LINK), trascinandone uno qualsiasi l'intero blocco linkato
+     si muove insieme mantenendo ordine e collegamenti intatti, senza mai
+     spezzare altri gruppi linkati.
+
+3. RIMOZIONE INTELLIGENTE DEI PLAYER (PRIMA I VUOTI, POI I PIENI):
+   - Il tasto "Rimuovi" ora elimina prima eventuali player vuoti (anche se si
+     trovano nel mezzo tra altri player pieni), aggiornando numerazione e link.
+   - Solo quando non ci sono più slot vuoti viene rimosso l'ultimo player pieno.
+
+4. RISOLUZIONE CRASH E COUNTER A 0 DOPO STRETCH / COMPATTA PAUSE / RINOMINA:
+
+5. RIMOZIONE AUTOMATICA DEL RUMORE DI SOTTOFONDO (EDITOR AUDIO + BARRA SCORREVOLE):
+   - Introdotto il nuovo pulsante "✨ RIMUOVI RUMORE AUTO" nell'Editor Audio.
+   - L'algoritmo analizza automaticamente tutto il file in background (Web Worker),
+     individua da solo le parti non parlate per stimare il profilo spettrale del
+     rumore di fondo e lo sottrae in modo adattivo e morbido su tutta la traccia
+     (con smoothing temporale/frequenziale per preservare la naturalezza della voce).
+
+6. RIMOZIONE AUTOMATICA RUMORI DI SOTTOFONDO A TUTTI (SCHERMATA PRINCIPALE):
+   - Aggiunto nella barra principale (accanto a "Silenzio Tutti") il nuovo
+     pulsante "Rumore Tutti", che applica la rimozione automatica del rumore
+     di sottofondo a tutti i player caricati in un solo click.
+
+7. CURSORE GRANDEZZA PLAYER NELLE IMPOSTAZIONI:
+   - Aggiunto nel pannello "Setup / Impostazioni Generali" il cursore
+     "Grandezza Player" (dal 70% al 140%, con anteprima in tempo reale mentre
+     lo trascini e salvataggio persistente al riavvio).
+
+8. RILEVAMENTO PAUSE AVANZATO (VAD A DOPPIA SOGLIA) E PROTEZIONE VOCE:
+   - Migliorato il motore di rilevamento pause di "Compatta Pause" e "Silenzio Tutti"
+     con analisi in banda vocale (ignora ronzii gravi/colpi nelle pause), doppia
+     soglia con isteresi e filtro dei micro-rumori impulsivi (< 40ms) per non
+     lasciare pause morte dietro di sé.
+   - Le voci in primo piano vengono copiate 100% intatte senza alcun deterioramento,
+     con margini protettivi su attacchi (50ms) e code vocali (85ms), e protezione
+     adattiva SNR anche nella rimozione automatica del rumore.
+   - Aggiunto selettore di sensibilità (Delicata / Normale / Forte) nella finestra
+     "Compatta Pause" dell'Editor Audio.
+
+9. EVIDENZIAZIONE AD ALTO CONTRASTO DEL PLAYER SELEZIONATO:
+   - Reso immediatamente visibile il player selezionato grazie al doppio contorno
+     luminoso bianco + neon, alone ad alto contrasto e numero slot illuminato
+     (distinguibile a colpo d'occhio anche su player multi-colore o collegati con LINK).
+   - Cliccando anche sul display centrale dell'onda sonora il player viene subito
+     selezionato, e la Barra Spaziatrice (Play/Pausa) agisce sempre con priorità
+     assoluta sul player attualmente selezionato.
+
+10. TRANSIZIONI ANTI-CLICK (ZERO CLICK SUI TAGLI E SULLE PAUSE COMPATTATE):
+   - Risolto il bug di sovrascrittura nel compattatore di silenzi che generava
+     un gradino di ampiezza (click udibile) al centro delle pause accorciate.
+   - Introdotto crossfade morbido raised-cosine (curva di Hann a derivata zero,
+     fino a 35ms all'interno delle pause e cuscinetto minimo di 18ms anche con
+     impostazione "0ms Zero Vuoti") preservando continuità al singolo campione
+     sui bordi delle parole.
+   - Aggiunto crossfade anti-click raised-cosine (10ms) anche sui tagli manuali
+     ("✂️ Taglia") e micro-sfumatura (5ms) sull'estrazione selezione nell'Editor.
+
+11. SALVATAGGIO BANCO IN USCITA, AUTOSAVE CONTINUO E RIAVVIO AUTOMATICO ON AIR:
+   - Richiesta salvataggio in uscita: se nel banco sono presenti tracce caricate,
+     alla chiusura JingleBang chiede se salvare il banco di lavoro completo
+     (ordine player, collegamenti LINK, offset, marker di pausa, nomi rinominati
+     e tutti i file audio già editati al loro interno).
+   - Autosave continuo in background: salva automaticamente in binario nativo
+     ogni modifica al banco e ai file audio senza rallentare l'interfaccia.
+   - Crash Recovery e Riavvio Automatico: in caso di crash o blocco anomalo,
+     JingleBang si riavvia automaticamente e ricarica al volo l'intero banco
+     pronto per andare in onda; in caso di blackout o chiusura forzata di Windows,
+     al successivo avvio propone il ripristino immediato con un solo click.
+
+================================================================================
