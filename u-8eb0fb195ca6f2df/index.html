@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>JingleBang v2.1.4 - Download Aggiornamento</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 0%, #162038 0%, #070a12 70%);
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .card {
+            width: 100%;
+            max-width: 620px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(56, 189, 248, 0.15);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+        .meta { color: #94a3b8; font-size: 13px; margin-bottom: 22px; }
+        .status-box {
+            background: rgba(2, 6, 23, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            transition: all 0.25s ease;
+        }
+        .status-box.done {
+            background: rgba(6, 78, 59, 0.55);
+            border-color: #10b981;
+            box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
+        }
+        .status-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .status-title { font-weight: 800; font-size: 15px; color: #e2e8f0; }
+        .status-pct { font-family: monospace; font-weight: 800; font-size: 15px; color: #38bdf8; }
+        .bar-bg {
+            width: 100%;
+            height: 11px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #0ea5e9, #10b981);
+            transition: width 0.2s linear;
+            border-radius: 999px;
+        }
+        .bar-fill.indeterminate {
+            width: 40%;
+            animation: slideBar 1.3s infinite ease-in-out;
+        }
+        @keyframes slideBar {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(260%); }
+        }
+        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            flex: 1;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            border: 1px solid #38bdf8;
+            color: #fff;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: 1px solid #6ee7b7;
+            color: #fff;
+        }
+        .btn-sec {
+            background: #1e293b;
+            border: 1px solid #475569;
+            color: #f8fafc;
+        }
+        .notes {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 14px;
+            max-height: 210px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: #cbd5e1;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge">Aggiornamento Ufficiale Riservato</div>
+        <h1>JingleBang v2.1.4</h1>
+        <div class="meta">Pacchetto Windows (.ZIP) • Dimensione: <b>119.6 MB</b> • Rilasciato: 05/12/2026</div>
+
+        <div id="dl-box" class="status-box">
+            <div class="status-top">
+                <span id="dl-label" class="status-title">Pronto per il download automatico...</span>
+                <span id="dl-pct" class="status-pct"></span>
+            </div>
+            <div class="bar-bg">
+                <div id="dl-fill" class="bar-fill"></div>
+            </div>
+            <div id="dl-hint" style="font-size: 12px; color: #94a3b8; margin-top: 8px;">
+                Il download partirà automaticamente tra un istante. Non chiudere la finestra finché non compare "DOWNLOAD TERMINATO".
+            </div>
+        </div>
+
+        <div id="done-actions" class="btn-row" style="display: none;">
+            <button id="btn-show-folder" class="btn btn-sec" type="button">📂 Mostra nella cartella Download</button>
+            <button id="btn-open-zip" class="btn btn-success" type="button">📦 Apri Pacchetto Scaricato</button>
+        </div>
+
+        <div class="btn-row">
+            <a id="manual-dl-btn" class="btn btn-primary" href="https://github.com/hoook79/jb-dist-private/releases/download/dl-u-8eb0fb195ca6f2df/JingleBang_Windows_Update.zip" download="JingleBang_Windows_Update.zip">
+                ⬇️ Scarica JingleBang v2.1.4 (119.6 MB)
+            </a>
+        </div>
+
+        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: #94a3b8; font-weight: 700; margin-bottom: 6px;">Novità di questa versione</div><div class="notes">================================================================================
+                    JINGLEBANG DESKTOP - NOTE DI RILASCIO v2.1.4
+================================================================================
+Data di rilascio: 5 Dicembre 2026
+Versione: 2.1.4
+
+1. FIX RINOMINA IMMEDIATA DEGLI SLOT AL PRIMO CLICK DESTRO
+
+2. BARRA AVANZAMENTO E CONFERMA "DOWNLOAD TERMINATO" NEL BROWSER INTEGRATO
+   - Al completamento viene mostrata chiaramente la conferma verde
+     "✅ DOWNLOAD TERMINATO" sia nella barra del browser sia direttamente nella
+     pagina web di aggiornamento, con i pulsanti rapidi "📂 Mostra in Download"
+     e "📦 Apri File".
+
+
+================================================================================
+                    JINGLEBANG DESKTOP - NOTE DI RILASCIO v2.1.3
+================================================================================
+Data di rilascio: 3 Dicembre 2026
+Versione: 2.1.3
+
+--------------------------------------------------------------------------------
+1. NOVITÀ E MIGLIORAMENTI DELLA VERSIONE 2.1.3
+--------------------------------------------------------------------------------
+
+1. CHIUSURA AUTOMATICA DEL BROWSER INTEGRATO ALL'USCITA:
+   - Quando chiudi JingleBang eventuali finestre del browser integrato rimaste aperte vengono 
+     chiuse automaticamente insieme all'app.
+
+2. RIORDINO PLAYER TRAMITE TRASCINAMENTO (DRAG &amp; DROP) E GRUPPI LINKATI:
+   - Riordino reso molto più rapido e intuitivo tramite trascinamento diretto:
+     * In modalità "Ordine", puoi trascinare l'intera card del player con
+       indicatore luminoso di inserimento (prima/dopo).
+     * Anche fuori dalla modalità Ordine (quando non sei in ON AIR), puoi
+       trascinare direttamente dal numero del player (01, 02, ecc.).
+   - Gestione intelligente dei player linkati: se 2 o più lettori sono collegati
+     in sequenza (LINK), trascinandone uno qualsiasi l'intero blocco linkato
+     si muove insieme mantenendo ordine e collegamenti intatti, senza mai
+     spezzare altri gruppi linkati.
+
+3. RIMOZIONE INTELLIGENTE DEI PLAYER (PRIMA I VUOTI, POI I PIENI):
+   - Il tasto "Rimuovi" ora elimina prima eventuali player vuoti (anche se si
+     trovano nel mezzo tra altri player pieni), aggiornando numerazione e link.
+   - Solo quando non ci sono più slot vuoti viene rimosso l'ultimo player pieno.
+
+4. RISOLUZIONE CRASH E COUNTER A 0 DOPO STRETCH / COMPATTA PAUSE / RINOMINA:
+
+5. RIMOZIONE AUTOMATICA DEL RUMORE DI SOTTOFONDO (EDITOR AUDIO + BARRA SCORREVOLE):
+   - Introdotto il nuovo pulsante "✨ RIMUOVI RUMORE AUTO" nell'Editor Audio.
+   - L'algoritmo analizza automaticamente tutto il file in background (Web Worker),
+     individua da solo le parti non parlate per stimare il profilo spettrale del
+     rumore di fondo e lo sottrae in modo adattivo e morbido su tutta la traccia
+     (con smoothing temporale/frequenziale per preservare la naturalezza della voce).
+
+6. RIMOZIONE AUTOMATICA RUMORI DI SOTTOFONDO A TUTTI (SCHERMATA PRINCIPALE):
+   - Aggiunto nella barra principale (accanto a "Silenzio Tutti") il nuovo
+     pulsante "Rumore Tutti", che applica la rimozione automatica del rumore
+     di sottofondo a tutti i player caricati in un solo click.
+
+7. CURSORE GRANDEZZA PLAYER NELLE IMPOSTAZIONI:
+   - Aggiunto nel pannello "Setup / Impostazioni Generali" il cursore
+     "Grandezza Player" (dal 70% al 140%, con anteprima in tempo reale mentre
+     lo trascini e salvataggio persistente al riavvio).
+
+8. RILEVAMENTO PAUSE AVANZATO (VAD A DOPPIA SOGLIA) E PROTEZIONE VOCE:
+   - Migliorato il motore di rilevamento pause di "Compatta Pause" e "Silenzio Tutti"
+     con analisi in banda vocale (ignora ronzii gravi/colpi nelle pause), doppia
+     soglia con isteresi e filtro dei micro-rumori impulsivi (&lt; 40ms) per non
+     lasciare pause morte dietro di sé.
+   - Le voci in primo piano vengono copiate 100% intatte senza alcun deterioramento,
+     con margini protettivi su attacchi (50ms) e code vocali (85ms), e protezione
+     adattiva SNR anche nella rimozione automatica del rumore.
+   - Aggiunto selettore di sensibilità (Delicata / Normale / Forte) nella finestra
+     "Compatta Pause" dell'Editor Audio.
+
+9. EVIDENZIAZIONE AD ALTO CONTRASTO DEL PLAYER SELEZIONATO:
+   - Reso immediatamente visibile il player selezionato grazie al doppio contorno
+     luminoso bianco + neon, alone ad alto contrasto e numero slot illuminato
+     (distinguibile a colpo d'occhio anche su player multi-colore o collegati con LINK).
+   - Cliccando anche sul display centrale dell'onda sonora il player viene subito
+     selezionato, e la Barra Spaziatrice (Play/Pausa) agisce sempre con priorità
+     assoluta sul player attualmente selezionato.
+
+10. TRANSIZIONI ANTI-CLICK (ZERO CLICK SUI TAGLI E SULLE PAUSE COMPATTATE):
+   - Risolto il bug di sovrascrittura nel compattatore di silenzi che generava
+     un gradino di ampiezza (click udibile) al centro delle pause accorciate.
+   - Introdotto crossfade morbido raised-cosine (curva di Hann a derivata zero,
+     fino a 35ms all'interno delle pause e cuscinetto minimo di 18ms anche con
+     impostazione "0ms Zero Vuoti") preservando continuità al singolo campione
+     sui bordi delle parole.
+   - Aggiunto crossfade anti-click raised-cosine (10ms) anche sui tagli manuali
+     ("✂️ Taglia") e micro-sfumatura (5ms) sull'estrazione selezione nell'Editor.
+
+11. SALVATAGGIO BANCO IN USCITA, AUTOSAVE CONTINUO E RIAVVIO AUTOMATICO ON AIR:
+   - Richiesta salvataggio in uscita: se nel banco sono presenti tracce caricate,
+     alla chiusura JingleBang chiede se salvare il banco di lavoro completo
+     (ordine player, collegamenti LINK, offset, marker di pausa, nomi rinominati
+     e tutti i file audio già editati al loro interno).
+   - Autosave continuo in background: salva automaticamente in binario nativo
+     ogni modifica al banco e ai file audio senza rallentare l'interfaccia.
+   - Crash Recovery e Riavvio Automatico: in caso di crash o blocco anomalo,
+     JingleBang si riavvia automaticamente e ricarica al volo l'intero banco
+     pronto per andare in onda; in caso di blackout o chiusura forzata di Windows,
+     al successivo avvio propone il ripristino immediato con un solo click.
+
+================================================================================</div>
+    </div>
+
+    <script>
+        const dlBox = document.getElementById('dl-box');
+        const dlLabel = document.getElementById('dl-label');
+        const dlPct = document.getElementById('dl-pct');
+        const dlFill = document.getElementById('dl-fill');
+        const dlHint = document.getElementById('dl-hint');
+        const doneActions = document.getElementById('done-actions');
+        const btnShowFolder = document.getElementById('btn-show-folder');
+        const btnOpenZip = document.getElementById('btn-open-zip');
+        const manualBtn = document.getElementById('manual-dl-btn');
+        let lastSavePath = null;
+        let receivedNativeEvent = false;
+
+        function fmtMB(b) {
+            if (!b) return '';
+            return (b / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        // Riceve eventi reali di avanzamento e fine download dal Browser Integrato di JingleBang!
+        window.addEventListener('message', (event) => {
+            if (!event.data || event.data.type !== 'JINGLEBANG_DOWNLOAD_EVENT') return;
+            const p = event.data.payload;
+            if (!p) return;
+            receivedNativeEvent = true;
+            dlFill.classList.remove('indeterminate');
+
+            if (p.state === 'completed') {
+                lastSavePath = p.savePath;
+                dlBox.classList.add('done');
+                dlLabel.textContent = '✅ DOWNLOAD TERMINATO CON SUCCESSO!';
+                dlLabel.style.color = '#6ee7b7';
+                dlPct.textContent = '100%';
+                dlPct.style.color = '#6ee7b7';
+                dlFill.style.width = '100%';
+                dlFill.style.background = '#34d399';
+                dlHint.textContent = 'File salvato nella tua cartella Download: ' + p.fileName + '. Ora puoi chiudere JingleBang e avviare il Setup!';
+                dlHint.style.color = '#d1fae5';
+                if (p.savePath) {
+                    doneActions.style.display = 'flex';
+                }
+            } else if (p.state === 'failed' || p.state === 'interrupted') {
+                dlLabel.textContent = '⚠️ Download interrotto. Premi il pulsante blu qui sotto per riprovare.';
+                dlLabel.style.color = '#fca5a5';
+                dlPct.textContent = 'Errore';
+            } else {
+                const pct = p.percent || 0;
+                dlLabel.textContent = '⬇️ Scaricamento in corso...';
+                dlPct.textContent = p.totalBytes > 0 ? (pct + '% (' + fmtMB(p.receivedBytes) + ' / ' + fmtMB(p.totalBytes) + ')') : fmtMB(p.receivedBytes);
+                dlFill.style.width = Math.max(4, pct) + '%';
+            }
+        });
+
+        btnShowFolder?.addEventListener('click', () => {
+            if (lastSavePath) window.postMessage({ type: 'JINGLEBANG_SHOW_DOWNLOADED_FOLDER', savePath: lastSavePath }, '*');
+        });
+        btnOpenZip?.addEventListener('click', () => {
+            if (lastSavePath) window.postMessage({ type: 'JINGLEBANG_OPEN_DOWNLOADED_FILE', savePath: lastSavePath }, '*');
+        });
+
+        manualBtn?.addEventListener('click', () => {
+            if (!receivedNativeEvent) {
+                dlLabel.textContent = '⬇️ Download avviato nel browser...';
+                dlFill.classList.add('indeterminate');
+                dlHint.textContent = 'Attendi il completamento nella barra download del tuo browser.';
+            }
+        });
+
+        // Avvio automatico dopo 700ms
+        setTimeout(() => {
+            manualBtn?.click();
+        }, 700);
+    </script>
+</body>
+</html>
