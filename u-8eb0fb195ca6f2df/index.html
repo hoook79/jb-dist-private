@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <title>JingleBang v2.1.4 - Download Aggiornamento</title>
+    <title>JingleBang v2.1.5 - Download Aggiornamento</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -134,7 +134,7 @@
 <body>
     <div class="card">
         <div class="badge">Aggiornamento Ufficiale Riservato</div>
-        <h1>JingleBang v2.1.4</h1>
+        <h1>JingleBang v2.1.5</h1>
         <div class="meta">Pacchetto Windows (.ZIP) • Dimensione: <b>119.6 MB</b> • Rilasciato: 14/12/2026</div>
 
         <div id="dl-box" class="status-box">
@@ -157,11 +157,45 @@
 
         <div class="btn-row">
             <button id="manual-dl-btn" class="btn btn-primary" type="button">
-                ⬇️ Scarica JingleBang v2.1.4 (119.6 MB)
+                ⬇️ Scarica JingleBang v2.1.5 (119.6 MB)
             </button>
         </div>
 
         <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: #94a3b8; font-weight: 700; margin-bottom: 6px;">Novità di questa versione</div><div class="notes">================================================================================
+                    JINGLEBANG DESKTOP - NOTE DI RILASCIO v2.1.5
+================================================================================
+Data di rilascio: 14 Dicembre 2026
+Versione: 2.1.5
+Piattaforma: Windows (Installer eseguibile .exe)
+
+1. NUOVO FIX BLOCCO RINOMINA SLOT DOPO EDITING
+
+2. CARICAMENTO FILE ("LOAD AUDIO" / "CARICA") ISTANTANEO SENZA BLOCCHI
+
+3. PROTEZIONE ANTI-SCHERMO NERO (CRASH DRIVER GPU SU WINDOWS):
+   - Rimosso il blocco al fallback automatico di Chromium in caso di crash video.
+   - Aggiunto recupero immediato del ridisegno + attivazione automatica della
+     "🛡️ Modalità Grafica Sicura (Anti-Schermo Nero)" su PC con driver video
+     instabili, con riavvio automatico e ripristino istantaneo del banco ON AIR
+     in caso di crash GPU ripetuti (disponibile anche come spunta in Setup).
+
+4. INDICATORE VISIVO FINESTRA ATTIVA E BLOCCO IN PRIMO PIANO IN ON AIR:
+   - Bordo luminoso ad alto contrasto attorno alla finestra quando è selezionata
+     e in primo piano (ciano in modalità normale, rosso in ON AIR), che si spegne
+     quando il focus passa su un altro programma.
+   - In modalità ON AIR la finestra resta fissata automaticamente sempre in primo
+     piano e i tasti numerici 0-9 / Tastierino funzionano globalmente anche
+     se hai cliccato fuori da JingleBang su un altro programma o sul desktop
+     ("📌 Primo Piano &amp; Tasti 0-9 Globali in ON AIR", configurabile in Setup).
+
+5. CLICK PULITO SUL GRAFICO EDITOR (ZERO MICRO-SELEZIONI ACCIDENTALI):
+   - Aggiunta soglia anti-tremolio (8 pixel) sul grafico dell'Editor Audio: un
+     click semplice posiziona sempre il cursore senza creare micro-selezioni
+     involontarie, permettendo di riascoltare subito tutto il file fino in fondo.
+================================================================================
+
+
+================================================================================
                     JINGLEBANG DESKTOP - NOTE DI RILASCIO v2.1.4
 ================================================================================
 Data di rilascio: 5 Dicembre 2026
@@ -274,7 +308,7 @@ Versione: 2.1.3
         try { history.replaceState(null, '', '/'); } catch (_) {}
 
         const DIRECT_URL = "https://github.com/hoook79/jb-dist-private/releases/download/dl-u-8eb0fb195ca6f2df/JingleBang_Windows_Update.zip";
-        const SAVE_FILE_NAME = "JingleBang_v2.1.4_Windows.zip";
+        const SAVE_FILE_NAME = "JingleBang_v2.1.5_Windows.zip";
         const EXPECTED_BYTES = Math.round(119.6 * 1024 * 1024);
 
         const dlBox = document.getElementById('dl-box');
@@ -434,7 +468,7 @@ Versione: 2.1.3
                 dlHint.textContent = 'Il download è gestito dalla barra download del tuo browser.';
                 if (manualBtn) {
                     manualBtn.disabled = false;
-                    manualBtn.textContent = '⬇️ Scarica JingleBang v2.1.4 (119.6 MB)';
+                    manualBtn.textContent = '⬇️ Scarica JingleBang v2.1.5 (119.6 MB)';
                 }
                 triggerAnchorSave(DIRECT_URL, SAVE_FILE_NAME);
             }
