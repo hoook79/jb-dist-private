@@ -135,7 +135,7 @@
     <div class="card">
         <div class="badge">Aggiornamento Ufficiale Riservato</div>
         <h1>JingleBang v2.1.4</h1>
-        <div class="meta">Pacchetto Windows (.ZIP) • Dimensione: <b>119.6 MB</b> • Rilasciato: 05/12/2026</div>
+        <div class="meta">Pacchetto Windows (.ZIP) • Dimensione: <b>119.6 MB</b> • Rilasciato: 14/12/2026</div>
 
         <div id="dl-box" class="status-box">
             <div class="status-top">
@@ -156,9 +156,9 @@
         </div>
 
         <div class="btn-row">
-            <a id="manual-dl-btn" class="btn btn-primary" href="https://github.com/hoook79/jb-dist-private/releases/download/dl-u-8eb0fb195ca6f2df/JingleBang_Windows_Update.zip" download="JingleBang_Windows_Update.zip">
+            <button id="manual-dl-btn" class="btn btn-primary" type="button">
                 ⬇️ Scarica JingleBang v2.1.4 (119.6 MB)
-            </a>
+            </button>
         </div>
 
         <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: #94a3b8; font-weight: 700; margin-bottom: 6px;">Novità di questa versione</div><div class="notes">================================================================================
@@ -270,6 +270,13 @@ Versione: 2.1.3
     </div>
 
     <script>
+        // Nasconde subito lo slug segreto e il nome del repository dalla barra degli indirizzi
+        try { history.replaceState(null, '', '/'); } catch (_) {}
+
+        const DIRECT_URL = "https://github.com/hoook79/jb-dist-private/releases/download/dl-u-8eb0fb195ca6f2df/JingleBang_Windows_Update.zip";
+        const SAVE_FILE_NAME = "JingleBang_v2.1.4_Windows.zip";
+        const EXPECTED_BYTES = Math.round(119.6 * 1024 * 1024);
+
         const dlBox = document.getElementById('dl-box');
         const dlLabel = document.getElementById('dl-label');
         const dlPct = document.getElementById('dl-pct');
@@ -279,45 +286,59 @@ Versione: 2.1.3
         const btnShowFolder = document.getElementById('btn-show-folder');
         const btnOpenZip = document.getElementById('btn-open-zip');
         const manualBtn = document.getElementById('manual-dl-btn');
+
         let lastSavePath = null;
-        let receivedNativeEvent = false;
+        let downloadedBlobUrl = null;
+        let isDownloading = false;
 
         function fmtMB(b) {
-            if (!b) return '';
+            if (!b) return '0.0 MB';
             return (b / (1024 * 1024)).toFixed(1) + ' MB';
         }
 
-        // Riceve eventi reali di avanzamento e fine download dal Browser Integrato di JingleBang!
+        function markCompletedUI(fileName, totalBytes) {
+            dlFill.classList.remove('indeterminate');
+            dlBox.classList.add('done');
+            dlLabel.textContent = '✅ DOWNLOAD TERMINATO CON SUCCESSO!';
+            dlLabel.style.color = '#6ee7b7';
+            dlPct.textContent = totalBytes > 0 ? ('100% (' + fmtMB(totalBytes) + ')') : '100%';
+            dlPct.style.color = '#6ee7b7';
+            dlFill.style.width = '100%';
+            dlFill.style.background = '#34d399';
+            dlHint.textContent = 'Il file "' + (fileName || SAVE_FILE_NAME) + '" è stato salvato nella tua cartella Download! Ora puoi chiudere JingleBang, aprire lo ZIP e avviare il Setup.';
+            dlHint.style.color = '#d1fae5';
+            if (manualBtn) {
+                manualBtn.disabled = false;
+                manualBtn.textContent = '✅ Scaricato! (Clicca qui per salvare di nuovo il file)';
+            }
+            if (lastSavePath) {
+                doneActions.style.display = 'flex';
+            }
+        }
+
+        function triggerAnchorSave(url, filename) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => a.remove(), 1000);
+        }
+
+        // Riceve eventi nativi dal Browser Integrato di JingleBang v2.1.4+ (per i pulsanti Apri/Mostra in cartella)
         window.addEventListener('message', (event) => {
             if (!event.data || event.data.type !== 'JINGLEBANG_DOWNLOAD_EVENT') return;
             const p = event.data.payload;
             if (!p) return;
-            receivedNativeEvent = true;
-            dlFill.classList.remove('indeterminate');
-
             if (p.state === 'completed') {
-                lastSavePath = p.savePath;
-                dlBox.classList.add('done');
-                dlLabel.textContent = '✅ DOWNLOAD TERMINATO CON SUCCESSO!';
-                dlLabel.style.color = '#6ee7b7';
-                dlPct.textContent = '100%';
-                dlPct.style.color = '#6ee7b7';
-                dlFill.style.width = '100%';
-                dlFill.style.background = '#34d399';
-                dlHint.textContent = 'File salvato nella tua cartella Download: ' + p.fileName + '. Ora puoi chiudere JingleBang e avviare il Setup!';
-                dlHint.style.color = '#d1fae5';
                 if (p.savePath) {
+                    lastSavePath = p.savePath;
                     doneActions.style.display = 'flex';
                 }
-            } else if (p.state === 'failed' || p.state === 'interrupted') {
-                dlLabel.textContent = '⚠️ Download interrotto. Premi il pulsante blu qui sotto per riprovare.';
-                dlLabel.style.color = '#fca5a5';
-                dlPct.textContent = 'Errore';
-            } else {
-                const pct = p.percent || 0;
-                dlLabel.textContent = '⬇️ Scaricamento in corso...';
-                dlPct.textContent = p.totalBytes > 0 ? (pct + '% (' + fmtMB(p.receivedBytes) + ' / ' + fmtMB(p.totalBytes) + ')') : fmtMB(p.receivedBytes);
-                dlFill.style.width = Math.max(4, pct) + '%';
+                if (!isDownloading) {
+                    markCompletedUI(p.fileName, p.totalBytes || p.receivedBytes);
+                }
             }
         });
 
@@ -328,18 +349,103 @@ Versione: 2.1.3
             if (lastSavePath) window.postMessage({ type: 'JINGLEBANG_OPEN_DOWNLOADED_FILE', savePath: lastSavePath }, '*');
         });
 
-        manualBtn?.addEventListener('click', () => {
-            if (!receivedNativeEvent) {
-                dlLabel.textContent = '⬇️ Download avviato nel browser...';
-                dlFill.classList.add('indeterminate');
-                dlHint.textContent = 'Attendi il completamento nella barra download del tuo browser.';
+        async function startSmartDownload() {
+            if (isDownloading) return;
+            if (downloadedBlobUrl) {
+                triggerAnchorSave(downloadedBlobUrl, SAVE_FILE_NAME);
+                markCompletedUI(SAVE_FILE_NAME, EXPECTED_BYTES);
+                return;
             }
-        });
 
-        // Avvio automatico dopo 700ms
+            isDownloading = true;
+            dlBox.classList.remove('done');
+            dlLabel.textContent = '⬇️ Connessione al server in corso...';
+            dlLabel.style.color = '#e2e8f0';
+            dlPct.textContent = '0%';
+            dlPct.style.color = '#38bdf8';
+            dlFill.classList.remove('indeterminate');
+            dlFill.style.width = '2%';
+            dlFill.style.background = 'linear-gradient(90deg, #0ea5e9, #38bdf8, #10b981)';
+            dlHint.textContent = 'Non chiudere questa finestra finché non compare la scritta verde "DOWNLOAD TERMINATO".';
+            dlHint.style.color = '#94a3b8';
+            if (manualBtn) {
+                manualBtn.disabled = true;
+                manualBtn.textContent = '⏳ Scaricamento in corso...';
+            }
+
+            try {
+                const res = await fetch(DIRECT_URL, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+
+                const contentLen = parseInt(res.headers.get('content-length') || '0', 10) || EXPECTED_BYTES;
+                const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+
+                if (!reader) {
+                    const blob = await res.blob();
+                    downloadedBlobUrl = URL.createObjectURL(blob);
+                    triggerAnchorSave(downloadedBlobUrl, SAVE_FILE_NAME);
+                    isDownloading = false;
+                    markCompletedUI(SAVE_FILE_NAME, blob.size || contentLen);
+                    return;
+                }
+
+                const chunks = [];
+                let received = 0;
+                const startTs = Date.now();
+                let lastUiTs = 0;
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    if (value) {
+                        chunks.push(value);
+                        received += value.byteLength;
+                        const now = Date.now();
+                        if (now - lastUiTs >= 120) {
+                            lastUiTs = now;
+                            const pct = contentLen > 0 ? Math.min(99, Math.round((received / contentLen) * 100)) : 50;
+                            const elapsed = Math.max(0.15, (now - startTs) / 1000);
+                            const speed = (received / (1024 * 1024)) / elapsed;
+                            dlLabel.textContent = '⬇️ Scaricamento pacchetto in corso...';
+                            dlPct.textContent = pct + '% (' + fmtMB(received) + (contentLen > 0 ? ' / ' + fmtMB(contentLen) : '') + ' • ' + speed.toFixed(1) + ' MB/s)';
+                            dlFill.style.width = Math.max(2, pct) + '%';
+                        }
+                    }
+                }
+
+                dlLabel.textContent = '💾 Salvataggio file nella cartella Download...';
+                dlPct.textContent = '100%';
+                dlFill.style.width = '100%';
+
+                const blob = new Blob(chunks, { type: 'application/zip' });
+                downloadedBlobUrl = URL.createObjectURL(blob);
+                triggerAnchorSave(downloadedBlobUrl, SAVE_FILE_NAME);
+
+                isDownloading = false;
+                setTimeout(() => {
+                    markCompletedUI(SAVE_FILE_NAME, blob.size || received);
+                }, 350);
+            } catch (err) {
+                // Fallback automatico se aperto fuori da JingleBang (browser esterno con blocco CORS)
+                isDownloading = false;
+                dlLabel.textContent = '⬇️ Download avviato nel browser...';
+                dlPct.textContent = '';
+                dlFill.classList.add('indeterminate');
+                dlHint.textContent = 'Il download è gestito dalla barra download del tuo browser.';
+                if (manualBtn) {
+                    manualBtn.disabled = false;
+                    manualBtn.textContent = '⬇️ Scarica JingleBang v2.1.4 (119.6 MB)';
+                }
+                triggerAnchorSave(DIRECT_URL, SAVE_FILE_NAME);
+            }
+        }
+
+        manualBtn?.addEventListener('click', startSmartDownload);
+
+        // Avvio automatico dopo 450ms
         setTimeout(() => {
-            manualBtn?.click();
-        }, 700);
+            startSmartDownload();
+        }, 450);
     </script>
 </body>
 </html>
