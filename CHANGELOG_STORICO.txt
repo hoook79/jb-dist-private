@@ -1,4 +1,38 @@
 ================================================================================
+                    JINGLEBANG DESKTOP - NOTE DI RILASCIO v2.1.5
+================================================================================
+Data di rilascio: 14 Dicembre 2026
+Versione: 2.1.5
+Piattaforma: Windows (Installer eseguibile .exe)
+
+1. NUOVO FIX BLOCCO RINOMINA SLOT DOPO EDITING
+
+2. CARICAMENTO FILE ("LOAD AUDIO" / "CARICA") ISTANTANEO SENZA BLOCCHI
+
+3. PROTEZIONE ANTI-SCHERMO NERO (CRASH DRIVER GPU SU WINDOWS):
+   - Rimosso il blocco al fallback automatico di Chromium in caso di crash video.
+   - Aggiunto recupero immediato del ridisegno + attivazione automatica della
+     "🛡️ Modalità Grafica Sicura (Anti-Schermo Nero)" su PC con driver video
+     instabili, con riavvio automatico e ripristino istantaneo del banco ON AIR
+     in caso di crash GPU ripetuti (disponibile anche come spunta in Setup).
+
+4. INDICATORE VISIVO FINESTRA ATTIVA E BLOCCO IN PRIMO PIANO IN ON AIR:
+   - Bordo luminoso ad alto contrasto attorno alla finestra quando è selezionata
+     e in primo piano (ciano in modalità normale, rosso in ON AIR), che si spegne
+     quando il focus passa su un altro programma.
+   - In modalità ON AIR la finestra resta fissata automaticamente sempre in primo
+     piano e i tasti numerici 0-9 / Tastierino funzionano globalmente anche
+     se hai cliccato fuori da JingleBang su un altro programma o sul desktop
+     ("📌 Primo Piano & Tasti 0-9 Globali in ON AIR", configurabile in Setup).
+
+5. CLICK PULITO SUL GRAFICO EDITOR (ZERO MICRO-SELEZIONI ACCIDENTALI):
+   - Aggiunta soglia anti-tremolio (8 pixel) sul grafico dell'Editor Audio: un
+     click semplice posiziona sempre il cursore senza creare micro-selezioni
+     involontarie, permettendo di riascoltare subito tutto il file fino in fondo.
+================================================================================
+
+
+================================================================================
                     JINGLEBANG DESKTOP - NOTE DI RILASCIO v2.1.4
 ================================================================================
 Data di rilascio: 5 Dicembre 2026
